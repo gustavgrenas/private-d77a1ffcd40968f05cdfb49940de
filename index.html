@@ -79,8 +79,10 @@ async function derive(pw, salt){
   return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:210000,hash:'SHA-256'}, base, {name:'AES-GCM',length:256}, true, ['decrypt']);
 }
 async function decryptWithKey(key, raw){
-  var iv=raw.slice(16,28), tagAndData=raw.slice(28);
-  var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:iv,tagLength:128}, key, tagAndData);
+  var iv=raw.slice(16,28), tag=raw.slice(28,44), ct=raw.slice(44);
+  var bundled=new Uint8Array(ct.length+tag.length);
+  bundled.set(ct,0); bundled.set(tag,ct.length);
+  var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:iv,tagLength:128}, key, bundled);
   return new TextDecoder().decode(pt);
 }
 async function unlock(pw, remember){
