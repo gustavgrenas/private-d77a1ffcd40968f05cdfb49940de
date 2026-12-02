@@ -70,7 +70,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <script>
 (function(){
 'use strict';
-var LSKEY='resa.k.v1';
+var LSKEY='resa.k.v2';
 function b64ToU8(s){s=s.replace(/\s+/g,'');var bin=atob(s),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u}
 function u8ToB64(u){var s='';for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)}
 async function derive(pw, salt){
