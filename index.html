@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b141a">
+<meta name="theme-color" content="#0b2530">
 <meta name="color-scheme" content="dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -17,11 +17,11 @@
 <title>Resan</title>
 <style>
 :root{
-  --color-bg:#0b141a;--color-bg-2:#0f1c24;--color-surface:#122029;--color-surface-2:#162732;
-  --color-text:#f2f5f7;--color-muted:#b8c8d0;--color-label:#e2cca8;--color-lime:#e5a94c;
-  --color-teal:#2bb5ae;--color-red:#ef6b6b;--color-ink:#13110b;--radius:16px;
-  --border:1px solid rgba(43,181,174,.20);--border-gold:1px solid rgba(229,169,76,.22);
-  --shadow:0 14px 36px rgba(3,10,15,.5);
+  --color-bg:#0b2530;--color-bg-2:#0e303e;--color-surface:rgba(11,35,46,.86);--color-surface-2:rgba(16,47,61,.92);
+  --color-text:#f7fafb;--color-muted:#c4dce4;--color-label:#f2d69f;--color-lime:#f5b041;
+  --color-teal:#2fd4c8;--color-red:#ff6b6b;--color-ink:#1a1205;--radius:16px;
+  --border:1px solid rgba(47,212,200,.28);--border-gold:1px solid rgba(245,176,65,.42);
+  --shadow:0 16px 40px rgba(4,18,26,.52);
   --sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -29,23 +29,26 @@ html,body{margin:0;min-height:100%;color-scheme:dark}
 body{
   font-family:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;font-weight:500;
   color:var(--color-text);-webkit-font-smoothing:antialiased;
-  background-color:#0b141a;
+  background-color:#0b2530;
   background-image:
-    radial-gradient(ellipse 90% 45% at 50% -5%, rgba(229,169,76,.12) 0%, transparent 65%),
-    radial-gradient(ellipse 75% 50% at 88% 50%, rgba(43,181,174,.09) 0%, transparent 65%),
-    radial-gradient(ellipse 80% 40% at 18% 102%, rgba(217,194,156,.05) 0%, transparent 65%),
-    linear-gradient(180deg, #0d1820 0%, #0b141a 55%, #091116 100%);
+    radial-gradient(ellipse 95% 46% at 50% -4%, rgba(255,159,67,.34) 0%, rgba(245,176,65,.16) 38%, transparent 72%),
+    radial-gradient(ellipse 85% 52% at 88% 48%, rgba(47,212,200,.24) 0%, transparent 66%),
+    radial-gradient(ellipse 95% 38% at 50% 102%, rgba(242,199,119,.24) 0%, rgba(229,169,76,.10) 44%, transparent 72%),
+    linear-gradient(180deg, #1d2a3a 0%, #0f303e 34%, #0b2632 68%, #1a2d2e 100%);
   background-attachment:fixed;
   min-height:100vh;display:flex;align-items:center;justify-content:center;
   padding:calc(24px + var(--sat)) 20px calc(24px + var(--sab));
 }
 .trop-bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.trop-palm{position:absolute;width:230px;height:230px;pointer-events:none}
-.trop-palm-tr{top:-14px;right:-18px;opacity:.09}
-.trop-palm-bl{bottom:-12px;left:-20px;opacity:.075}
-.trop-wave{display:block;width:100%;height:14px;margin:2px 0 12px;pointer-events:none}
+.trop-sun{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:min(100%,520px);height:260px;opacity:.96}
+.trop-palm{position:absolute;pointer-events:none}
+.trop-palm-tr{top:-6px;right:-28px;width:235px;height:290px;opacity:.62}
+.trop-palm-bl{bottom:10px;left:-32px;width:230px;height:270px;opacity:.56}
+.trop-shore{position:absolute;left:0;right:0;bottom:0;width:100%;height:130px;opacity:.96}
+.trop-wave{display:block;width:100%;height:24px;margin:2px 0 12px;pointer-events:none;border-radius:0 0 10px 10px}
 .card{position:relative;z-index:1;width:100%;max-width:400px;
-  background:linear-gradient(180deg,rgba(229,169,76,.06) 0%,rgba(18,32,41,.97) 42%),var(--color-surface);
+  background:linear-gradient(165deg,rgba(255,159,67,.15) 0%,rgba(47,212,200,.08) 45%,rgba(11,35,46,.90) 100%);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   border:var(--border-gold);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.35rem 1.2rem 1.25rem}
 .brand{display:flex;align-items:center;gap:.7rem;margin-bottom:1rem}
 .logo-mark{width:32px;height:32px;border-radius:9px;background:#122029;border:var(--border);
@@ -68,39 +71,68 @@ button:disabled{opacity:.45;cursor:not-allowed}
 </head>
 <body>
 <div class="trop-bg" aria-hidden="true">
-  <svg class="trop-palm trop-palm-tr" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M262 -4C214 26 168 62 126 112" stroke="#2bb5ae" stroke-width="2.4" stroke-linecap="round"/>
-    <path d="M244 10C214 2 186 8 158 24" stroke="#2bb5ae" stroke-width="1.8" stroke-linecap="round"/>
-    <path d="M226 24C194 22 164 32 136 52" stroke="#2bb5ae" stroke-width="1.8" stroke-linecap="round"/>
-    <path d="M208 40C176 44 148 58 122 82" stroke="#2bb5ae" stroke-width="1.7" stroke-linecap="round"/>
-    <path d="M188 58C160 68 136 84 114 108" stroke="#2bb5ae" stroke-width="1.6" stroke-linecap="round"/>
-    <path d="M168 76C146 92 128 112 114 136" stroke="#2bb5ae" stroke-width="1.5" stroke-linecap="round"/>
-    <path d="M248 12C242 42 228 72 206 98" stroke="#2bb5ae" stroke-width="1.8" stroke-linecap="round"/>
-    <path d="M232 28C222 60 206 88 182 114" stroke="#2bb5ae" stroke-width="1.7" stroke-linecap="round"/>
-    <path d="M214 46C202 78 184 106 160 130" stroke="#2bb5ae" stroke-width="1.6" stroke-linecap="round"/>
-    <path d="M196 64C182 96 164 122 142 144" stroke="#2bb5ae" stroke-width="1.5" stroke-linecap="round"/>
-    <path d="M266 28C236 62 214 100 198 148" stroke="#e5a94c" stroke-width="1.8" stroke-linecap="round" opacity=".75"/>
-    <path d="M248 54C224 72 206 94 192 122" stroke="#e5a94c" stroke-width="1.4" stroke-linecap="round" opacity=".75"/>
-    <path d="M234 78C214 98 198 120 188 148" stroke="#e5a94c" stroke-width="1.3" stroke-linecap="round" opacity=".75"/>
-    <path d="M254 58C252 88 242 116 226 142" stroke="#e5a94c" stroke-width="1.4" stroke-linecap="round" opacity=".75"/>
+  <svg class="trop-sun" viewBox="0 0 420 260" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMin slice">
+    <defs>
+      <radialGradient id="tsGlow" cx="50%" cy="38%" r="55%">
+        <stop offset="0%" stop-color="#ffd166" stop-opacity=".42"/>
+        <stop offset="42%" stop-color="#ff9f43" stop-opacity=".22"/>
+        <stop offset="75%" stop-color="#e86f3a" stop-opacity=".07"/>
+        <stop offset="100%" stop-color="#0b2530" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="tsDisc" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffe082" stop-opacity=".62"/>
+        <stop offset="55%" stop-color="#ff9f43" stop-opacity=".42"/>
+        <stop offset="100%" stop-color="#e85d3f" stop-opacity=".18"/>
+      </linearGradient>
+    </defs>
+    <rect width="420" height="260" fill="url(#tsGlow)"/>
+    <g stroke="#ffd166" stroke-opacity=".16" stroke-width="1.4" stroke-linecap="round">
+      <line x1="210" y1="92" x2="210" y2="10"/>
+      <line x1="210" y1="92" x2="145" y2="18"/>
+      <line x1="210" y1="92" x2="275" y2="18"/>
+      <line x1="210" y1="92" x2="88" y2="48"/>
+      <line x1="210" y1="92" x2="332" y2="48"/>
+      <line x1="210" y1="92" x2="46" y2="96"/>
+      <line x1="210" y1="92" x2="374" y2="96"/>
+    </g>
+    <circle cx="210" cy="94" r="54" fill="url(#tsDisc)"/>
+    <path d="M126 144 H294" stroke="#ffd166" stroke-opacity=".24" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M150 152 H270" stroke="#2fd4c8" stroke-opacity=".26" stroke-width="1.2" stroke-linecap="round"/>
   </svg>
-  <svg class="trop-palm trop-palm-bl" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M-4 264C44 232 88 194 128 142" stroke="#e5a94c" stroke-width="2.4" stroke-linecap="round"/>
-    <path d="M16 248C46 254 76 246 104 228" stroke="#e5a94c" stroke-width="1.8" stroke-linecap="round"/>
-    <path d="M34 232C66 234 96 222 124 200" stroke="#e5a94c" stroke-width="1.8" stroke-linecap="round"/>
-    <path d="M52 214C84 210 112 194 138 170" stroke="#e5a94c" stroke-width="1.7" stroke-linecap="round"/>
-    <path d="M72 194C100 184 124 168 144 144" stroke="#e5a94c" stroke-width="1.6" stroke-linecap="round"/>
-    <path d="M14 244C20 212 34 182 56 156" stroke="#e5a94c" stroke-width="1.8" stroke-linecap="round"/>
-    <path d="M32 226C42 194 58 166 82 140" stroke="#e5a94c" stroke-width="1.7" stroke-linecap="round"/>
-    <path d="M50 208C62 176 80 148 104 124" stroke="#e5a94c" stroke-width="1.6" stroke-linecap="round"/>
-    <path d="M70 188C84 158 102 132 124 110" stroke="#e5a94c" stroke-width="1.5" stroke-linecap="round"/>
-    <path d="M-4 224C28 192 52 154 68 108" stroke="#2bb5ae" stroke-width="1.7" stroke-linecap="round" opacity=".7"/>
-    <path d="M14 198C36 180 54 158 68 132" stroke="#2bb5ae" stroke-width="1.3" stroke-linecap="round" opacity=".7"/>
-    <path d="M12 194C16 164 26 138 42 114" stroke="#2bb5ae" stroke-width="1.3" stroke-linecap="round" opacity=".7"/>
+  <svg class="trop-palm trop-palm-tr" viewBox="0 0 260 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M268 318 C242 252, 224 188, 212 114 C209 98, 218 94, 224 110 C238 184, 256 248, 282 318 Z" fill="#061b24" stroke="#f5b041" stroke-opacity=".38" stroke-width="1"/>
+    <g fill="#07222d" stroke="#f5b041" stroke-opacity=".42" stroke-width="1.1" stroke-linejoin="round">
+      <path d="M214 104 C178 72, 128 60, 74 72 C108 78, 140 88, 166 106 C184 102, 200 102, 214 104 Z"/>
+      <path d="M212 106 C166 90, 114 98, 66 130 C102 122, 138 118, 174 126 C190 118, 202 112, 212 106 Z"/>
+      <path d="M214 108 C176 118, 138 144, 108 188 C138 164, 168 146, 198 136 C206 126, 212 118, 214 108 Z"/>
+      <path d="M216 100 C192 56, 152 24, 104 8 C138 30, 166 56, 186 88 C198 92, 208 96, 216 100 Z"/>
+      <path d="M220 98 C218 56, 202 22, 174 -4 C194 26, 204 56, 208 88 Z"/>
+      <path d="M222 104 C244 76, 260 56, 278 44 C262 66, 248 86, 232 108 Z"/>
+      <path d="M220 112 C236 136, 250 166, 258 202 C240 174, 224 148, 214 122 Z"/>
+    </g>
+    <circle cx="206" cy="112" r="5" fill="#1b3a3f" stroke="#f5b041" stroke-opacity=".45"/>
+    <circle cx="216" cy="115" r="4.5" fill="#1b3a3f" stroke="#f5b041" stroke-opacity=".45"/>
+  </svg>
+  <svg class="trop-palm trop-palm-bl" viewBox="0 0 260 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M-10 306 C14 246, 32 186, 46 118 C49 102, 40 98, 34 114 C20 182, 2 242, -24 306 Z" fill="#061b24" stroke="#2fd4c8" stroke-opacity=".34" stroke-width="1"/>
+    <g fill="#07222d" stroke="#f5b041" stroke-opacity=".38" stroke-width="1.1" stroke-linejoin="round">
+      <path d="M44 108 C80 76, 130 66, 184 80 C150 86, 118 96, 92 112 C74 108, 58 108, 44 108 Z"/>
+      <path d="M46 110 C92 96, 144 104, 190 138 C154 128, 118 124, 84 132 C68 124, 56 118, 46 110 Z"/>
+      <path d="M44 114 C82 124, 118 150, 146 194 C118 170, 88 152, 58 142 C50 132, 46 124, 44 114 Z"/>
+      <path d="M42 104 C66 60, 106 30, 152 14 C118 36, 90 62, 70 92 C58 96, 50 100, 42 104 Z"/>
+      <path d="M38 102 C40 60, 56 26, 84 2 C64 32, 54 62, 50 92 Z"/>
+    </g>
+  </svg>
+  <svg class="trop-shore" viewBox="0 0 420 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0 44 C70 22, 140 58, 215 38 C290 18, 355 52, 420 34 L420 120 L0 120 Z" fill="#1b8e96" fill-opacity=".22"/>
+    <path d="M0 58 C80 40, 150 74, 230 56 C310 38, 365 68, 420 52 L420 120 L0 120 Z" fill="#2fd4c8" fill-opacity=".18"/>
+    <path d="M0 58 C80 40, 150 74, 230 56 C310 38, 365 68, 420 52" stroke="#9ef2ec" stroke-opacity=".34" stroke-width="1.4"/>
+    <path d="M0 78 C95 62, 185 94, 290 76 C350 66, 390 76, 420 72 L420 120 L0 120 Z" fill="#e5b363" fill-opacity=".22"/>
+    <path d="M0 78 C95 62, 185 94, 290 76 C350 66, 390 76, 420 72" stroke="#ffd166" stroke-opacity=".36" stroke-width="1.3"/>
   </svg>
 </div>
 <form class="card" id="f" method="post" action="about:blank" target="kc" autocomplete="on">
-  <img class="gate-logo" src="./logo.webp?v=19" alt="Grenås Till Vietnam" width="120" height="120"><svg class="trop-wave" viewBox="0 0 360 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 C45 3, 90 15, 135 9 C180 3, 225 15, 270 9 C315 3, 340 12, 360 8" fill="none" stroke="#2bb5ae" stroke-width="1.35" stroke-opacity=".48" stroke-linecap="round"/><path d="M0 13 C55 15, 100 5, 155 11 C210 16, 255 6, 310 11 C335 13, 348 11, 360 10" fill="none" stroke="#e5a94c" stroke-width="1.15" stroke-opacity=".42" stroke-linecap="round"/></svg><div class="brand">
+  <img class="gate-logo" src="./logo.webp?v=19" alt="Grenås Till Vietnam" width="120" height="120"><svg class="trop-wave" viewBox="0 0 360 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 13 C45 3, 95 21, 145 11 C195 1, 245 20, 295 10 C325 4, 345 12, 360 9 L360 26 L0 26 Z" fill="#2fd4c8" fill-opacity=".18"/><path d="M0 13 C45 3, 95 21, 145 11 C195 1, 245 20, 295 10 C325 4, 345 12, 360 9" fill="none" stroke="#4ce6db" stroke-width="1.5" stroke-opacity=".75" stroke-linecap="round"/><path d="M0 17 C55 11, 105 23, 165 15 C225 7, 275 22, 330 14 C345 12, 353 13, 360 14" fill="none" stroke="#bdf8f3" stroke-width="1" stroke-opacity=".55" stroke-linecap="round"/><path d="M0 20 C65 24, 130 14, 200 20 C265 25, 315 16, 360 19 L360 26 L0 26 Z" fill="#f5b041" fill-opacity=".22"/><path d="M0 20 C65 24, 130 14, 200 20 C265 25, 315 16, 360 19" fill="none" stroke="#ffd166" stroke-width="1.35" stroke-opacity=".72" stroke-linecap="round"/></svg><div class="brand">
     
     <div><div class="logo-text">Resan</div><div class="logo-sub">Låst</div></div>
   </div>
