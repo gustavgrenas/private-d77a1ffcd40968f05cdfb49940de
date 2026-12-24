@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b2530">
+<script>/* v37 Helt mörkt: sätts före första målningen */(function(){try{if(localStorage.getItem("vietnam_blackout")==="1"){document.documentElement.setAttribute("data-blackout","1");document.querySelector('meta[name="theme-color"]').setAttribute("content","#000000")}}catch(e){}})();</script>
 <meta name="color-scheme" content="dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -67,9 +68,31 @@ button:hover{filter:brightness(1.06)}
 button:disabled{opacity:.45;cursor:not-allowed}
 .err{display:none;margin-top:.8rem;color:var(--color-red);font-size:.8rem}
 .fine{margin:.85rem 0 0;font-size:.72rem;color:var(--color-muted);font-weight:400;line-height:1.4}
-.gate-logo{display:block;width:120px;height:120px;border-radius:50%;object-fit:cover;margin:0 auto 10px;box-shadow:0 0 0 2px rgba(229,169,76,.32),0 10px 28px rgba(3,10,15,.55)}</style>
+.gate-logo{display:block;width:120px;height:120px;border-radius:50%;object-fit:cover;margin:0 auto 10px;box-shadow:0 0 0 2px rgba(229,169,76,.32),0 10px 28px rgba(3,10,15,.55)}
+/* v37: Helt mörkt på låsskärmen */
+.bo-gate{position:fixed;top:calc(var(--sat) + 10px);right:12px;z-index:5;width:auto;min-height:36px;display:inline-flex;align-items:center;gap:6px;
+  padding:0 12px 0 10px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(11,20,26,.55);color:var(--color-muted);
+  font:600 12.5px/1 "Inter","Segoe UI",system-ui,-apple-system,sans-serif;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.bo-gate svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.bo-gate[aria-pressed="true"]{background:#0c0c0c;border-color:#2a2a2a;color:#a8926a}
+html[data-blackout="1"]{background:#000 !important}
+html[data-blackout="1"] body{background:#000 !important;background-image:none !important;color:#b8b8b8}
+html[data-blackout="1"] .trop-bg{display:none !important}
+html[data-blackout="1"] .card{background:#080808 !important;border:1px solid #1a1a1a !important;box-shadow:none !important;backdrop-filter:none;-webkit-backdrop-filter:none}
+html[data-blackout="1"] .gate-logo{box-shadow:none !important;filter:brightness(.45) saturate(.75)}
+html[data-blackout="1"] .logo-mark{background:#070707;border:1px solid #1a1a1a;color:#9a8458}
+html[data-blackout="1"] .logo-sub,html[data-blackout="1"] .row,html[data-blackout="1"] .fine{color:#7a7a7a}
+html[data-blackout="1"] label.k{color:#8c8478}
+html[data-blackout="1"] input[type=password],html[data-blackout="1"] input[type=text]{background:#070707 !important;border:1px solid #1a1a1a !important;color:#b8b8b8 !important}
+html[data-blackout="1"] input#un{color:#7a7a7a !important}
+html[data-blackout="1"] .row input{accent-color:#6e6042;filter:brightness(.6)}
+html[data-blackout="1"] button#go{background:#1a1710;color:#a8926a;border:1px solid #2a261c}
+html[data-blackout="1"] .err{color:#a3605c}
+html[data-blackout="1"] .trop-wave{filter:brightness(.4) saturate(.7)}
+</style>
 </head>
 <body>
+<button type="button" class="bo-gate" id="bo-gate" aria-pressed="false" aria-label="Helt mörkt" title="Helt mörkt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span>Helt mörkt</span></button>
 <div class="trop-bg" aria-hidden="true">
   <svg class="trop-sun" viewBox="0 0 420 260" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMin slice">
     <defs>
@@ -227,6 +250,19 @@ f.addEventListener('submit', function(e){
     })
     .catch(function(){err.style.display='block';go.disabled=false;document.getElementById('pw').focus();});
 });
+
+/* v37: Helt mörkt */
+(function(){
+  var btn=document.getElementById('bo-gate'); if(!btn) return;
+  function on(){return document.documentElement.getAttribute('data-blackout')==='1'}
+  function apply(v){
+    if(v) document.documentElement.setAttribute('data-blackout','1'); else document.documentElement.removeAttribute('data-blackout');
+    var m=document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute('content', v?'#000000':'#0b2530');
+    btn.setAttribute('aria-pressed', v?'true':'false');
+  }
+  apply(on());
+  btn.addEventListener('click', function(){var v=!on(); apply(v); try{localStorage.setItem('vietnam_blackout', v?'1':'0')}catch(e){}});
+})();
 unlockStored().catch(function(){try{localStorage.removeItem(LSKEY)}catch(e){}});
 if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){
   navigator.serviceWorker.register('sw.js').catch(function(){});
